@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وظائف و تسبیحات (Daily Tasbeehat & Duas)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --primary: #1b4d3e;
+    --primary-dark: #113328;
+    --accent: #d4af37;
+    --bg: #f4f6f5;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #6c7a89;
+    --border: #e2e8f0;
+    --post-namaz: #e8f4f1; /* Light green */
+    --kawthar: #fff3e0; /* Light orange */
+    --daily: #f3e5f5; /* Light purple */
+    --fatima: #f5f5ff; /* Light blue */
+    --isha: #fff8e1; /* Light yellow */
+
+            --primary: #1b4d3e;
+            --primary-dark: #113328;
+            --accent: #d4af37;
+            --bg: #f4f6f5;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #6c7a89;
+            --border: #e2e8f0;
+            --post-namaz: #e8f4f1;
+            --kawthar: #fff3e0;
+            --daily: #f3e5f5;
+            --fatima: #f5f5ff;
+            --isha: #fff8e1;
+        }
+        /* Tab colors */
+        .card.post-namaz { border-left: 4px solid #2ecc71; background: var(--post-namaz); }
+        .card.kawthar { border-left: 4px solid #f39c12; background: var(--kawthar); }
+        .card.daily { border-left: 4px solid #9b59b6; background: var(--daily); }
+        .card.fatima { border-left: 4px solid #3498db; background: var(--fatima); }
+        .card.isha { border-left: 4px solid #f1c40f; background: var(--isha); }
+        /* View backgrounds */
+        #post-namaz { background: var(--post-namaz); }
+        #kawthar-dua { background: var(--kawthar); }
+        #daily-tasbeehat { background: var(--daily); }
+        #fatima-tasbeeh { background: var(--fatima); }
+        #isha-wazifa { background: var(--isha); }
+        /* Header adjustment */
+        header { background: var(--primary); }
+        .card.post-namaz { border-left: 4px solid #2ecc71; background: var(--post-namaz); }
+        .card.kawthar { border-left: 4px solid #f39c12; background: var(--kawthar); }
+        .card.daily { border-left: 4px solid #9b59b6; background: var(--daily); }
+        .card.fatima { border-left: 4px solid #3498db; background: var(--fatima); }
+        .card.isha { border-left: 4px solid #f1c40f; background: var(--isha); }
+        /* View backgrounds */
+        #post-namaz { background: var(--post-namaz); }
+        #kawthar-dua { background: var(--kawthar); }
+        #daily-tasbeehat { background: var(--daily); }
+        #fatima-tasbeeh { background: var(--fatima); }
+        #isha-wazifa { background: var(--isha); }
+        /* Header adjustment */
+        header { background: var(--primary); }
+        .card.kawthar { border-left: 4px solid #f39c12; background: var(--kawthar); }
+        .card.daily { border-left: 4px solid #9b59b6; background: var(--daily); }
+        .card.fatima { border-left: 4px solid #3498db; background: var(--fatima); }
+        .card.isha { border-left: 4px solid #f1c40f; background: var(--isha); }
+
+        :root {
+    --primary: #1b4d3e;
+    --primary-dark: #113328;
+    --accent: #d4af37;
+    --bg: #f4f6f5;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #6c7a89;
+    --border: #e2e8f0;
+    --post-namaz: #e8f4f1; /* Light green */
+    --kawthar: #fff3e0; /* Light orange */
+    --daily: #f3e5f5; /* Light purple */
+    --fatima: #f5f5ff; /* Light blue */
+    --isha: #fff8e1; /* Light yellow */
+
+            --primary: #1b4d3e;
+            --primary-dark: #113328;
+            --accent: #d4af37;
+            --bg: #f4f6f5;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #6c7a89;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            direction: rtl;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        header p {
+            font-size: 0.9rem;
+            color: #e0f2fe;
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-right: none;
+    border-left: 4px solid var(--accent);
+    background: var(--card-bg);
+    color: var(--text);
+}
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-right: none; border-left: 4px solid var(--accent);
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .view {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .view.active {
+            display: block;
+        }
+        .back-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: bold;
+        }
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+        .item-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .arabic-text {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 2.1;
+    text-align: right;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    word-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 2.2;
+            text-align: right;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            word-spacing: 2px;
+        }
+        .translation {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .counter-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .counter-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        .count-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .count-btn:active {
+            transform: scale(0.96);
+        }
+        .reset-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>اذکار و وظائف</h1>
+        <p>مسنون اور روزانہ کے وظائف مع کاؤنٹر</p>
+    </header>
+
+    <!-- Home View -->
+    <div id="home-view" class="view active">
+        <div class="nav-grid">
+            <div class="card" onclick="openSection('post-namaz')">
+                <h3>ہر نماز کے بعد کے اذکار</h3>
+                <p>درودِ ابراہیمی (12 بار)، آیت الکرسی اور وظیفہ</p>
+            </div>
+            <div class="card" onclick="openSection('kawthar-dua')">
+                <h3>سورہ کوثر اور دعاِ حسین</h3>
+                <p>سورہ کوثر (12 بار) اور دعاِ حسین (3 بار) مع مکمل متن</p>
+            </div>
+            <div class="card" onclick="openSection('daily-tasbeehat')">
+                <h3>روزانہ کے مسنون اذکار (100 مرتبہ)</h3>
+                <p>درود شریف، استغفار، کلمہ اور لا حول ولا قوة</p>
+            </div>
+            <div class="card" onclick="openSection('fatima-tasbeeh')">
+                <h3>تسبیحِ فاطمۃ الزہراءؓ</h3>
+                <p>سوتے وقت پڑھنے کی سنت تسبیح</p>
+            </div>
+            <div class="card" onclick="openSection('isha-wazifa')">
+                <h3>بعد نمازِ عشاء خاص وظیفہ (1001 مرتبہ)</h3>
+                <p>اعوذ باللہ، بسم اللہ اور اسمِ مبارک (اول و آخر 11 بار درود)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Namaz View -->
+    <div id="post-namaz" class="view">
+        <button class="back-btn" onclick="openSection('home-view')">← واپس</button>
+        <h2>ہر نماز کے بعد کے اذکار</h2>
+
+        <div class="item-box">
+            <h3>1. درودِ ابراہیمی مع دعا</h3>
+            <div class="arabic-text">اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَّعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</div>
+            <p class="translation">ہدف: 12 مرتبہ</p>
+            <div class="counter-section">
+                <span class="counter-display" id="count-post-1">0 / 12</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('post-1', 12)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('post-1', 12)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <h3>2. آیت الکرسی اور دعا</h3>
+            <div class="arabic-text">اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+            <p class="translation">آیت الکرسی ایک بار، اور "ولا يؤوده حفظهما وهو العلي العظيم" 21 مرتبہ</p>
+            <div class="counter-section">
+                <span class="counter-display" id="count-post-2">0 / 21</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('post-2', 21)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('post-2', 21)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kawthar & Dua Husain View -->
+    <div id="kawthar-dua" class="view">
+        <button class="back-btn" onclick="openSection('home-view')">← واپس</button>
+        <h2>سورہ کوثر اور دعاِ حسین</h2>
+
+        <div class="item-box">
+            <h3>1. سورہ کوثر</h3>
+            <div class="arabic-text">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ اِنَّا اَعْطَيْنَاكَ الْكَوْثَرَ فَصَلِّ لِرَبِّكَ وَانْحَرْ اِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ</div>
+            <p class="translation">ہدف: 12 مرتبہ (دعاِ حسین سے پہلے)</p>
+            <div class="counter-section">
+                <span class="counter-display" id="count-kawthar">0 / 12</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('kawthar', 12)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('kawthar', 12)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <h3>2. دعاِ حسین (مخفی دعا)</h3>
+            <div class="arabic-text">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ الْمَخْزُونِ الْمَكْنُونِ الطَّاهِرِ الطَّهَرِ الْمُطَهَّرِ الْمُبَارَكِ وَأَسْأَلُكَ بِاسْمِكَ الْعَظِيمِ وَسُلْطَانِكَ الْقَدِيمِ يَا وَاهِبَ الْعَطَايَا وَيَا مُطْلِقَ الْأُسَارَى وَيَا فَكَّاكَ الرِّقَابِ مِنَ النَّارِ، أَسْأَلُكَ أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَأَنْ تُخْرِجَنِي مِنَ الدُّنْيَا سَالِماً وَلِمَاوَدْتُ خُلْقِيَ الْجَنَّةَ آمِناً وَأَنْ تُعْتِقَ رَقَبَتِي مِنَ النَّارِ وَأَنْ تَجْعَلَ دُعَائِي أَوَّلَهُ فَلَاحاً وَأَوْسَطَهُ نَجَاحاً وَآخِرَهُ صَلَاحاً إِنَّكَ عَلَّامُ الْغُيُوبِ</div>
+            <p class="translation">ہدف: 3 مرتبہ (تصویر نمبر 2 کے مطابق مکمل متن)</p>
+            <div class="counter-section">
+                <span class="counter-display" id="count-duahusain">0 / 3</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('duahusain', 3)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('duahusain', 3)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Tasbeehat View -->
+    <div id="daily-tasbeehat" class="view">
+        <button class="back-btn" onclick="openSection('home-view')">← واپس</button>
+        <h2>روزانہ کے مسنون اذکار (100 مرتبہ)</h2>
+
+        <div class="item-box">
+            <h3>1. مختصر درود شریف</h3>
+            <div class="arabic-text">اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَأَصْحَابِهِ وَبَارِكَ وَسَلَّمْ</div>
+            <div class="counter-section">
+                <span class="counter-display" id="count-durood-100">0 / 100</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('durood-100', 100)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('durood-100', 100)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <h3>2. استغفار</h3>
+            <div class="arabic-text">أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ</div>
+            <div class="counter-section">
+                <span class="counter-display" id="count-astaghfar-100">0 / 100</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('astaghfar-100', 100)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('astaghfar-100', 100)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <h3>3. تسبیحِ حوقلہ و استعاذه</h3>
+            <div class="arabic-text">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ</div>
+            <div class="counter-section">
+                <span class="counter-display" id="count-hawqala-100">0 / 100</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('hawqala-100', 100)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('hawqala-100', 100)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="item-box">
+            <h3>4. کلمہ طیبہ / لا الہ الا اللہ (99 + 1)</h3>
+            <div class="arabic-text">لَا إِلٰهَ إِلَّا اللَّهُ <br><small style="font-size: 1rem; color: #1b4d3e;">(آخری دانے پر: مُحَمَّدٌ رَسُولُ اللَّهِ)</small></div>
+            <div class="counter-section">
+                <span class="counter-display" id="count-kalimah-100">0 / 100</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('kalimah-100', 100)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('kalimah-100', 100)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fatima Tasbeeh View -->
+    <div id="fatima-tasbeeh" class="view">
+        <button class="back-btn" onclick="openSection('home-view')">← واپس</button>
+        <h2>تسبیحِ فاطمۃ الزہراءؓ (سوتے وقت)</h2>
+
+        <div class="item-box">
+            <h3>سبحان اللہ (33) • الحمد لله (33) • اللہ اکبر (34)</h3>
+            <div class="arabic-text" style="text-align: center;">سُبْحَانَ اللَّهِ (33)<br>اَلْحَمْدُ لِلَّهِ (33)<br>اَللَّهُ أَكْبَرُ (34)</div>
+            <div class="counter-section">
+                <span class="counter-display" id="count-fatima">0 / 100</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('fatima', 100)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('fatima', 100)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Isha Wazifa View -->
+    <div id="isha-wazifa" class="view">
+        <button class="back-btn" onclick="openSection('home-view')">← واپس</button>
+        <h2>بعد نمازِ عشاء خاص وظیفہ (1001 مرتبہ)</h2>
+
+        <div class="item-box">
+            <h3>ترتیب: اول و آخر 11 مرتبہ درود شریف</h3>
+            <div class="arabic-text">
+                1. أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ (1001 مرتبہ)<br><br>
+                2. بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ (1001 مرتبہ)<br><br>
+                3. بِسْمِ اللَّهِ الْوَاسِعُ جَلَّ جَلَالُهُ (1001 مرتبہ)
+            </div>
+            <p class="translation">تصویر نمبر 1 کی ہدایات کے مطابق نمازِ عشاء کے بعد باوضو تلاوت کریں</p>
+            <div class="counter-section">
+                <span class="counter-display" id="count-isha">0 / 1001</span>
+                <div class="btn-group">
+                    <button class="count-btn" onclick="increment('isha', 1001)">گنیں (+1)</button>
+                    <button class="reset-btn" onclick="resetCount('isha', 1001)">ری سیٹ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const counts = {};
+
+        function openSection(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function increment(id, max) {
+            if (!counts[id]) counts[id] = 0;
+            if (counts[id] < max) {
+                counts[id]++;
+                document.getElementById('count-' + id).innerText = counts[id] + ' / ' + max;
+                if (counts[id] === max) {
+                    alert('ماشاء الله! وظیفہ مکمل ہو گیا۔');
+                }
+            }
+        }
+
+        function resetCount(id, max) {
+            counts[id] = 0;
+            document.getElementById('count-' + id).innerText = '0 / ' + max;
+        }
+    </script>
+</body>
+</html>
