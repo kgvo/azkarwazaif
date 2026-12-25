@@ -1,0 +1,22 @@
+{
+  "name": "وظائف و تسبیحات (Daily Tasbeehat & Duas)",
+  "short_name": "أذكار",
+  "description": "Muslim Dhikr and Tasbeeh counter with daily supplications",
+  "start_url": "./index.html?source=pwa",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1b4d3e",
+  "background_color": "#f4f6f5",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOvgAAAWjDcmRqYAABtVJREFUeJzt3cENgCADhF+I+BQwEoI5DCeLiMZoVxgMIL0AUK7EABM1GWDmR+WQAAAABJRU5ErkJggg==",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ]
+}
