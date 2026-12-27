@@ -464,12 +464,27 @@
                     console.log('SW registration failed:', error);
                 });
         }
-        const counts = {};
+        const counts = JSON.parse(localStorage.getItem('azkarCounts')) || {};
+
+        function saveCounts() {
+            localStorage.setItem('azkarCounts', JSON.stringify(counts));
+        }
+
+        function updateDisplays() {
+            document.querySelectorAll('[id^="count-"]').forEach(el => {
+                const id = el.id.replace('count-', '');
+                if (counts[id] !== undefined) {
+                    const maxText = el.innerText.split('/')[1] || '';
+                    el.innerText = `${counts[id]} /${maxText}`;
+                }
+            });
+        }
 
         window.addEventListener('load', () => {
             if (!history.state) {
                 history.replaceState({view: 'home-view'}, "", "#home-view");
             }
+            updateDisplays();
         });
 
         function openSection(viewId, pushState = true) {
@@ -497,6 +512,7 @@
             if (counts[id] < max) {
                 counts[id]++;
                 document.getElementById('count-' + id).innerText = counts[id] + ' / ' + max;
+                saveCounts();
                 if (counts[id] === max) {
                     alert('ماشاء الله! وظیفہ مکمل ہو گیا۔');
                 }
@@ -506,6 +522,7 @@
         function resetCount(id, max) {
             counts[id] = 0;
             document.getElementById('count-' + id).innerText = '0 / ' + max;
+            saveCounts();
         }
     </script>
 </body>
