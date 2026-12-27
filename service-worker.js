@@ -1,7 +1,9 @@
-const CACHE_NAME = 'azkarwazaif-v2';
+const CACHE_NAME = 'azkarwazaif-v3';
 const urlsToPrecache = [
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icons/icon-192x192.png',
+  './icons/icon-512x512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -30,7 +32,6 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // Cache fetched fresh copy
         if (response.status === 200) {
           let responseClone = response.clone();
           caches.open(CACHE_NAME).then(cache => {
